@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arkodeep Sen</title>
+<meta name="claude:search" content="Personal portfolio of Arkodeep Sen, a second-year B.Tech CSE student and Google Student Ambassador in Nagpur, India. Covers an AI study platform prototype, Arduino builds, game design documents, club leadership, hackathons and a technology toolkit. Dark page with gold PCB circuit traces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0E;--line:#1F242D;--text:#F2F4F8;--muted:#8A93A3;
+  --gold:#D4AF37;--gold-hi:#F5C542;--gold-glow:#FFE082;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M0 80H180L210 110H380L410 80H600'/%3E%3Cpath d='M180 280V200L230 150H330'/%3E%3Cpath d='M380 340V300H520L560 260H600'/%3E%3C/g%3E%3Cg fill='%230A0B0E' stroke='%23D4AF37' stroke-opacity='.22' stroke-width='2'%3E%3Ccircle cx='180' cy='80' r='4'/%3E%3Ccircle cx='410' cy='80' r='4'/%3E%3Ccircle cx='330' cy='150' r='4'/%3E%3Ccircle cx='380' cy='340' r='4'/%3E%3C/g%3E%3C/svg%3E") 0 0/600px 400px repeat;color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.muted{color:var(--muted)}
+.mt{margin-top:18px}
+.mt-lg{margin-top:72px}
+
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;background:rgba(10,11,14,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding-top:14px;padding-bottom:14px}
+.mark{font:500 13px/1 'JetBrains Mono',ui-monospace,monospace;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:18px}
+.links a{font:400 12px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--muted);text-decoration:none;transition:color .2s}
+.links a:hover,.links a:focus-visible{color:var(--gold-hi);outline:none}
+
+section{background:transparent;border:1px solid var(--line);border-radius:20px;margin:0 12px 16px;padding:104px 0}
+#top{border-top:0;padding-top:176px}
+h1{font:700 clamp(3.2rem,11vw,8rem)/.9 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.04em}
+h2{font:500 clamp(1.8rem,4vw,2.6rem)/1.1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:44px}
+h3{font:500 22px/1.25 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
+.role{font:400 19.5px/1.6 'JetBrains Mono',ui-monospace,monospace;color:var(--gold);margin-top:28px}
+.lede{color:var(--muted);max-width:56ch;margin-top:20px;font-size:1.1rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{padding:12px 18px;border:1px solid var(--line);color:var(--text);text-decoration:none;font:500 14px/1 Inter,sans-serif;transition:border-color .2s,color .2s}
+.btn.primary{border-color:var(--gold);color:var(--gold-hi)}
+.btn:hover,.btn:focus-visible{border-color:var(--gold-hi);color:var(--gold-glow);outline:none}
+
+.trace-box{margin-top:88px}
+.trace-box.foot{margin-top:96px}
+.trace{display:block;width:100%;height:auto;overflow:visible}
+.base{fill:none;stroke:var(--line);stroke-width:2}
+.flow{fill:none;stroke:var(--gold-hi);stroke-width:2.5;stroke-dasharray:.1 .9;animation:travel 3.2s linear infinite paused;filter:drop-shadow(0 0 4px rgba(245,197,66,.55))}
+.live .flow{animation-play-state:running}
+@keyframes travel{to{stroke-dashoffset:-1}}
+.via{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.pad{fill:var(--bg);stroke:var(--gold);stroke-width:2;transition:fill .25s,filter .25s}
+.pad:hover{fill:var(--gold-hi);filter:drop-shadow(0 0 6px rgba(212,175,55,.7))}
+
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start}
+.spec{border:1px solid var(--line);padding:26px 28px;font:400 13px/2.1 'JetBrains Mono',ui-monospace,monospace;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:8px}
+.filters button{background:none;border:0;border-bottom:1px solid transparent;padding:6px 0;color:var(--muted);font:400 13px/1.4 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;transition:color .2s}
+.filters button[aria-pressed="true"]{color:var(--gold-hi);border-bottom-color:var(--gold)}
+.filters button:hover,.filters button:focus-visible{color:var(--text);outline:none}
+.proj{position:relative;display:grid;grid-template-columns:1fr 1.5fr;gap:20px 48px;padding:36px 0;border-top:1px solid var(--line)}
+.proj::before{content:"";position:absolute;left:-4px;top:-5px;width:9px;height:9px;border:1px solid var(--gold);background:var(--bg);transition:background .25s}
+.proj:hover::before{background:var(--gold-hi)}
+.proj .meta{font:400 12px/1.6 'JetBrains Mono',ui-monospace,monospace;color:var(--gold)}
+.proj p{color:var(--muted);max-width:60ch}
+.proj .stack{font:400 12.5px/1.6 'JetBrains Mono',ui-monospace,monospace;margin-top:14px}
+.proj a{color:var(--gold-hi)}
+.proj .meta,.filters button,#projects h2{text-transform:uppercase}
+
+.tl{position:relative;padding:0 0 40px 30px}
+.tl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--gold);opacity:.4}
+.tl::after{content:"";position:absolute;left:-5px;top:7px;width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);transition:background .25s,box-shadow .25s}
+.tl:hover::after{background:var(--gold-hi);box-shadow:0 0 10px rgba(245,197,66,.6)}
+.tag{font:400 12px/1.6 'JetBrains Mono',ui-monospace,monospace;color:var(--muted)}
+.tl p:not(.tag){color:var(--muted);margin-top:6px;max-width:60ch}
+.sub{margin:56px 0 28px}
+
+.group{--c:var(--gold);margin-bottom:20px;padding:22px 24px;border:2px solid #2E3541;border-left:4px solid var(--c);border-radius:16px;background:rgba(10,11,14,.55)}
+.group:nth-of-type(1){--c:#E53935}
+.group:nth-of-type(2){--c:#FFD600}
+.group:nth-of-type(3){--c:#2979FF}
+.group:nth-of-type(4){--c:#00C853}
+.group>p:first-child{color:var(--c)}
+.group>p{font:400 13px/1.6 'JetBrains Mono',ui-monospace,monospace;color:var(--muted);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 12.5px/1 'JetBrains Mono',ui-monospace,monospace;padding:9px 12px;border:1px solid var(--line);transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--gold);color:var(--gold-hi)}
+.row{padding:18px 0;border-top:1px solid var(--line)}
+.row b{display:block;font-weight:500}
+.row span{color:var(--muted);font-size:14px}
+
+.contact{font:500 clamp(1.5rem,4vw,2.4rem)/1.3 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+.contact a{text-decoration-color:var(--gold);text-underline-offset:6px}
+.contact a:hover,.contact a:focus-visible{color:var(--gold-hi);outline:none}
+.contact-meta{font:400 13px/2 'JetBrains Mono',ui-monospace,monospace;color:var(--muted);margin-top:28px}
+
+@media (max-width:760px){.split,.proj{grid-template-columns:1fr}.split{gap:40px}.proj{gap:16px}}
+.trace-ul{display:inline-block;padding-bottom:10px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 2px no-repeat,radial-gradient(circle,var(--gold) 3px,transparent 4px) 100% 100%/10px 10px no-repeat}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none;opacity:.55}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">ARKODEEP SEN</a>
+    <div class="links">
+      <a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#leadership">LEADERSHIP</a><a href="#stack">STACK</a><a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</nav>
+
+<section id="top">
+  <div class="wrap">
+    <h1>ARKODEEP SEN</h1>
+    <p class="role">2nd-Year B.Tech CSE Student · Google Student Ambassador · Club Founder &amp; Tech Explorer</p>
+    <p class="lede">I’m a hands-on builder who enjoys learning new technologies, working out how software and hardware behave, and bringing other students into the process.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/Arko789">GitHub @Arko789</a>
+    </div>
+    <div class="trace-box" data-trace>
+      <svg class="trace" viewBox="0 0 1200 130" aria-hidden="true">
+        <path class="base" d="M0 65H260L290 35H470L500 65H700L730 95H880L910 65H1200"/>
+        <path class="base" d="M290 35V10H170"/>
+        <path class="base" d="M880 95V120H1020"/>
+        <path class="flow" pathLength="1" d="M0 65H260L290 35H470L500 65H700L730 95H880L910 65H1200" style="animation-delay:0s"/>
+        <path class="flow" pathLength="1" d="M0 65H260L290 35H470L500 65H700L730 95H880L910 65H1200" style="animation-delay:-1.6s"/>
+        <path class="flow" pathLength="1" d="M880 95V120H1020" style="animation-delay:-.8s"/>
+        <circle class="via" cx="470" cy="35" r="6"/>
+        <circle class="via" cx="700" cy="65" r="6"/>
+        <circle class="pad" cx="170" cy="10" r="5"/>
+        <circle class="pad" cx="290" cy="35" r="5"/>
+        <circle class="pad" cx="500" cy="65" r="5"/>
+        <circle class="pad" cx="730" cy="95" r="5"/>
+        <circle class="pad" cx="910" cy="65" r="5"/>
+        <circle class="pad" cx="1020" cy="120" r="5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split">
+    <div>
+      <h2>About</h2>
+      <p>Second-year Computer Science student at SRPCE in Nagpur. I learn by building: wire a circuit, ship a small AI tool, then work out why it broke.</p>
+      <p class="mt">I’m not an expert in everything, and I don’t pretend to be. I’m curious about how things work and enjoy leading student communities where others can try things too.</p>
+    </div>
+    <div class="spec">
+      <div>LOC: NAGPUR, IN</div>
+      <div>EDU: B.TECH CSE · 2ND YR</div>
+      <div>OS: DEBIAN LINUX / XFCE</div>
+      <div>STATUS: BUILDING</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects &amp; experiments</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="software">Software &amp; AI</button>
+      <button aria-pressed="false" data-f="hardware">Hardware</button>
+      <button aria-pressed="false" data-f="game">Game Design</button>
+    </div>
+
+    <article class="proj" data-cat="software">
+      <div>
+        <p class="meta">software &amp; ai · in progress</p>
+        <h3>AI-Powered Study Platform Prototype</h3>
+      </div>
+      <div>
+        <p>Turns YouTube links, PDFs, DOCX and PPTX files into structured notes, flashcards, MCQ quizzes and interactive Q&amp;A.</p>
+        <p class="stack">FastAPI · NotebookLM MCP · Python</p>
+      </div>
+    </article>
+
+    <article class="proj" data-cat="hardware">
+      <div>
+        <p class="meta">hardware · building</p>
+        <h3>DIY Electronics &amp; Arduino Builds</h3>
+      </div>
+      <div>
+        <p>Hands-on prototyping on breadboards with an Arduino UNO R3 (SMD), LEDs, switches, resistors and 9V batteries, including an Arduino battery-charge tester design.</p>
+        <p class="stack">Arduino UNO R3 · Breadboard · 9V batteries</p>
+      </div>
+    </article>
+
+    <article class="proj" data-cat="game">
+      <div>
+        <p class="meta">game design · documents</p>
+        <h3>Non-Violent Cooperative Game Design</h3>
+      </div>
+      <div>
+        <p>Teamwork-first game concepts: Hyperloop Hustle, Signal Seekers, SkyShelf Express, Chrono-Canteen, Toybox Trek, Botany Blitz and Solaris Rail.</p>
+        <p class="stack">Structured design documents</p>
+      </div>
+    </article>
+
+    <article class="proj" data-cat="software">
+      <div>
+        <p class="meta">software &amp; ai · ongoing</p>
+        <h3>AI Visual &amp; Prompt Workflows</h3>
+      </div>
+      <div>
+        <p>Stylized 3D poster art, night-flash lighting and studio portrait prompts, built with Nano Banana and image-editing workflows.</p>
+        <p class="stack">Nano Banana · Image editing</p>
+      </div>
+    </article>
+
+    <article class="proj" data-cat="software">
+      <div>
+        <p class="meta">software &amp; ai · public repos</p>
+        <h3>College DSA Practicals &amp; Learning Repos</h3>
+      </div>
+      <div>
+        <p>Coursework repositories covering C, C++, Python and Java, plus foundational data structures and algorithms.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <h2>Leadership, events &amp; hackathons</h2>
+
+    <div class="tl">
+      <p class="tag">leadership · ongoing</p>
+      <h3>Google Student Ambassador, #TeamGemini</h3>
+      <p>Organizing campus outreach, student challenges and interactive AI and tech workshops.</p>
+    </div>
+    <div class="tl">
+      <p class="tag">leadership · dec 2026</p>
+      <h3>My 2027: Make It Happen Night</h3>
+      <p>Guided students through goal ideation, Nano Banana vision boards and Lyria music generation.</p>
+    </div>
+    <div class="tl">
+      <p class="tag">leadership · nov–dec 2026</p>
+      <h3>Game On Night: Imagine the Impossible</h3>
+      <p>Built 25+ non-violent cooperative game prompts, poster workflows and structured submission templates.</p>
+    </div>
+    <div class="tl">
+      <p class="tag">founder &amp; lead · dec 2026</p>
+      <h3>Innovative Titans</h3>
+      <p>A student-led technical club under the Computer Science &amp; Engineering department at SRPCE, Nagpur. Proposal and synopsis submitted.</p>
+    </div>
+    <div class="tl">
+      <p class="tag">internship</p>
+      <h3>MERN Stack &amp; Generative AI Intern, PSK Technologies</h3>
+      <p>Enrolled in an online six-month internship covering full-stack MERN development and Generative AI.</p>
+    </div>
+
+    <p class="sub mono muted">hackathons</p>
+    <div class="tl">
+      <p class="tag">mar 2026</p>
+      <h3>Hackthonix 2.0</h3>
+      <p>Competed as team Syntax Squad.</p>
+    </div>
+    <div class="tl">
+      <p class="tag">tgpcet, nagpur</p>
+      <h3>AIXplore 2K26</h3>
+      <p>Qualified through the presentation screening round.</p>
+    </div>
+    <div class="tl">
+      <p class="tag">hackathon</p>
+      <h3>AI for Bharat Hackathon</h3>
+      <p>Submitted architecture blueprints generated with Kiro.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Exploring &amp; building with</h2>
+
+    <div class="group">
+      <p>languages</p>
+      <div class="chips">
+        <span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span>
+      </div>
+    </div>
+    <div class="group">
+      <p>ai &amp; cloud</p>
+      <div class="chips">
+        <span class="chip">Generative AI</span><span class="chip">Google Cloud</span><span class="chip">AWS</span><span class="chip">Microsoft Azure</span><span class="chip">Google AI Studio</span><span class="chip">NotebookLM MCP</span><span class="chip">FastAPI</span>
+      </div>
+    </div>
+    <div class="group">
+      <p>hardware &amp; os</p>
+      <div class="chips">
+        <span class="chip">Arduino UNO R3</span><span class="chip">Breadboard prototyping</span><span class="chip">Debian Linux (XFCE)</span>
+      </div>
+    </div>
+    <div class="group">
+      <p>tools</p>
+      <div class="chips">
+        <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Jupyter Notebook</span><span class="chip">Vim</span><span class="chip">LibreOffice Calc</span><span class="chip">Adobe Photoshop</span>
+      </div>
+    </div>
+
+    <div class="split mt-lg">
+      <div>
+        <h3 class="trace-ul">Certifications</h3>
+        <div class="row"><b>Problem Solving Through Programming in C</b><span>12-week certification, SWAYAM-NPTEL</span></div>
+        <div class="row"><b>Gen AI Academy</b><span>Hack2skill &amp; Google Cloud. Learning tracks and codelabs completed.</span></div>
+        <div class="row"><b>Google Skills</b><span>Cloud and AI skill badges.</span></div>
+      </div>
+      <div>
+        <h3>Community</h3>
+        <div class="row"><b>DevFest Nagpur 2026: The Startup Edition</b><span>Attendee</span></div>
+        <div class="row"><b>Nagpur Startup Conclave</b><span>VNIT Campus, attendee</span></div>
+        <div class="row"><b>Cloud User Group Meetup</b><span>IIM Nagpur, attendee</span></div>
+        <div class="row"><b>AI agent engineering sessions</b><span>Nagpur, attendee</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="contact"><a href="https://github.com/Arko789">GITHUB</a></p>
+    <p class="contact"><a href="https://www.instagram.com/arko.s_bin/">INSTAGRAM</a></p>
+    <p class="contact"><a href="https://www.linkedin.com/in/arkodeep-sen-23585a28b/">LINKEDIN</a></p>
+    <p class="contact-meta">Current: Nagpur, Maharashtra, India<br>Original: Kolkata, West Bengal, India</p>
+    <div class="trace-box foot" data-trace>
+      <svg class="trace" viewBox="0 0 1200 40" aria-hidden="true">
+        <path class="base" d="M0 20H400L420 4H1180"/>
+        <path class="flow" pathLength="1" d="M0 20H400L420 4H1180" style="animation-delay:-1s"/>
+        <circle class="pad" cx="420" cy="4" r="5"/>
+        <circle class="pad" cx="1180" cy="4" r="5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{threshold:.15});
+document.querySelectorAll('[data-trace]').forEach(el=>io.observe(el));
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelectorAll('.proj').forEach(p=>{p.hidden=b.dataset.f!=='all'&&p.dataset.cat!==b.dataset.f;});
+}));
+</script>
+</body>
+</html>
